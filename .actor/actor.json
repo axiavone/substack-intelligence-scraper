@@ -1,0 +1,89 @@
+{
+  "actorSpecification": 1,
+  "name": "substack-intelligence-scraper",
+  "title": "Substack Intelligence & Newsletter Scraper",
+  "description": "Fast, zero-browser Python scraper for Substack newsletters, custom domains, LLM/RAG-ready Markdown content, creator profiles, sponsor emails, and comments with incremental monitoring and fair Pay-Per-Event billing.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "output": {
+    "actorOutputSchemaVersion": 1,
+    "title": "Substack Intelligence & Newsletter Scraper Output",
+    "description": "Normalized Substack newsletter posts, creator profiles, and comments stored in the default Apify dataset.",
+    "properties": {
+      "dataset": {
+        "type": "string",
+        "title": "Dataset items",
+        "template": "{{links.apiDefaultDatasetUrl}}/items"
+      },
+      "overview": {
+        "type": "string",
+        "title": "Overview table",
+        "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+      }
+    }
+  },
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Substack Intelligence Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": [
+              "publication",
+              "title",
+              "audience",
+              "publishedAt",
+              "likes",
+              "comments",
+              "url",
+              "recordType"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "publication": {
+                "label": "Publication",
+                "format": "text"
+              },
+              "title": {
+                "label": "Title",
+                "format": "text"
+              },
+              "audience": {
+                "label": "Audience",
+                "format": "text"
+              },
+              "publishedAt": {
+                "label": "Published",
+                "format": "date"
+              },
+              "likes": {
+                "label": "Likes",
+                "format": "number"
+              },
+              "comments": {
+                "label": "Comments",
+                "format": "number"
+              },
+              "url": {
+                "label": "URL",
+                "format": "link"
+              },
+              "recordType": {
+                "label": "Record Type",
+                "format": "text"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
