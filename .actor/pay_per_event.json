@@ -1,0 +1,22 @@
+{
+  "post-metadata": {
+    "eventTitle": "Post metadata or paywalled preview",
+    "eventDescription": "Charged per delivered post when includeFullContent is false or when the post is paywalled (metadata and public preview only).",
+    "eventPriceUsd": 0.001
+  },
+  "post-full-content": {
+    "eventTitle": "Post with full Markdown & text content",
+    "eventDescription": "Charged per delivered public post that includes full LLM/RAG-ready Markdown and plain text body.",
+    "eventPriceUsd": 0.002
+  },
+  "creator-profile": {
+    "eventTitle": "Publication & creator intelligence profile",
+    "eventDescription": "Charged once per publication when includeCreatorProfile is enabled and profile data is successfully delivered.",
+    "eventPriceUsd": 0.004
+  },
+  "post-comment": {
+    "eventTitle": "Post comment record",
+    "eventDescription": "Charged per delivered reader comment when includeComments is enabled.",
+    "eventPriceUsd": 0.0004
+  }
+}
