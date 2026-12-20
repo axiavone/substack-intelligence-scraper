@@ -1,0 +1,98 @@
+{
+  "title": "Substack Intelligence & Newsletter Scraper Input",
+  "description": "Configure Substack handles, *.substack.com URLs, or custom newsletter domains to scrape posts, clean Markdown, creator profiles, and comments.",
+  "type": "object",
+  "schemaVersion": 1,
+  "required": [
+    "publications"
+  ],
+  "properties": {
+    "publications": {
+      "title": "Substack Publications",
+      "type": "array",
+      "description": "List of Substack publication handles (e.g. 'noahpinion'), *.substack.com URLs, or custom domains (e.g. 'https://www.lennysnewsletter.com').",
+      "editor": "stringList",
+      "default": [
+        "noahpinion",
+        "https://www.lennysnewsletter.com"
+      ],
+      "prefill": [
+        "noahpinion",
+        "https://www.lennysnewsletter.com"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "maxPostsPerPublication": {
+      "title": "Max Posts per Publication",
+      "type": "integer",
+      "description": "Maximum number of posts to fetch per publication. Paginates through the full archive past the 12-post homepage limit.",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 5000,
+      "editor": "number"
+    },
+    "includeFullContent": {
+      "title": "Include Full Content (Markdown + Plain Text)",
+      "type": "boolean",
+      "description": "Fetch full HTML body for public posts and convert to clean LLM/RAG-ready Markdown and plain text. Paywalled posts return metadata and public previews only.",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "includeCreatorProfile": {
+      "title": "Include Creator Profile & Sponsor Contacts",
+      "type": "boolean",
+      "description": "Fetch publication metadata and /about page to extract publication name, tagline, author bios, public business/sponsor emails, and social links.",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "includeComments": {
+      "title": "Include Post Comments",
+      "type": "boolean",
+      "description": "Fetch reader comments for each scraped post and emit normalized comment records.",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "maxCommentsPerPost": {
+      "title": "Max Comments per Post",
+      "type": "integer",
+      "description": "Maximum number of comments to collect per post when 'Include Post Comments' is enabled.",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 500,
+      "editor": "number"
+    },
+    "onlyNewPosts": {
+      "title": "Only New Posts (Incremental Monitor Mode)",
+      "type": "boolean",
+      "description": "Persist a per-publication cursor in the Apify Key-Value Store and stop paginating once previously seen posts are reached on subsequent scheduled runs.",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "publishedAfter": {
+      "title": "Published After (ISO Date)",
+      "type": "string",
+      "description": "Optional UTC cutoff date in YYYY-MM-DD format. Posts published strictly before this date are skipped.",
+      "editor": "textfield",
+      "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$",
+      "example": "2025-01-01"
+    },
+    "resetCursor": {
+      "title": "Reset Incremental Cursor",
+      "type": "boolean",
+      "description": "Clear any saved Key-Value Store cursor for the target publications before starting this run.",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "type": "object",
+      "description": "Direct HTTP requests are attempted first to minimize cost. Apify Proxy is only used as a fallback if direct requests receive HTTP 403 or repeated HTTP 429 responses.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": false
+      }
+    }
+  }
+}
